@@ -1,0 +1,21 @@
+{
+ "initial":{"A":2,"B":2,"C":0},
+ "safe_rate":"25",
+ "hourly_price":"0.12",
+ "slot_hours":"24",
+ "lead_slots":2,
+ "budget":"100",
+ "scenarios":{
+  "normal":[[60,[]],[60,[]],[75,[]],[100,[]],[100,[]],[75,[]]],
+  "loss_A":[[60,[]],[60,[]],[75,["A"]],[100,["A"]],[100,["A"]],[75,[]]],
+  "loss_B":[[60,[]],[60,[]],[75,["B"]],[100,["B"]],[100,["B"]],[75,[]]],
+  "loss_C":[[60,[]],[60,[]],[75,["C"]],[100,["C"]],[100,["C"]],[75,[]]]
+ },
+ "plans":[
+  {"name":"no-change","additions":[]},
+  {"name":"early-spread","additions":[[0,"C",2]]},
+  {"name":"late-spread","additions":[[1,"C",2]]},
+  {"name":"early-concentrated","additions":[[0,"A",2]]},
+  {"name":"early-extra","additions":[[0,"C",4]]}
+ ]
+}

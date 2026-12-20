@@ -1,0 +1,229 @@
+{
+  "sources": [
+    {
+      "scope": "meridian-month",
+      "currency": "USD",
+      "charge_id": "s1",
+      "amount": 24000
+    },
+    {
+      "scope": "meridian-month",
+      "currency": "USD",
+      "charge_id": "s2",
+      "amount": 16000
+    },
+    {
+      "scope": "meridian-month",
+      "currency": "USD",
+      "charge_id": "s3",
+      "amount": 10000
+    },
+    {
+      "scope": "meridian-month",
+      "currency": "USD",
+      "charge_id": "s4",
+      "amount": 4000
+    },
+    {
+      "scope": "meridian-month",
+      "currency": "USD",
+      "charge_id": "s5",
+      "amount": 2000
+    },
+    {
+      "scope": "meridian-month",
+      "currency": "USD",
+      "charge_id": "s6",
+      "amount": -1000
+    }
+  ],
+  "controls": [
+    {
+      "scope": "meridian-month",
+      "currency": "USD",
+      "amount": 55000
+    }
+  ],
+  "policies": {
+    "transfer": [
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s1"
+        ],
+        "method": "direct",
+        "policy_ref": "synthetic-transfer-v1",
+        "evidence_ref": "directory-demo",
+        "target": "search"
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s2"
+        ],
+        "method": "direct",
+        "policy_ref": "synthetic-transfer-v1",
+        "evidence_ref": "directory-demo",
+        "target": "extract"
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s3"
+        ],
+        "method": "shared",
+        "policy_ref": "synthetic-transfer-v1",
+        "evidence_ref": "transfer-demo",
+        "weights": [
+          [
+            "search",
+            600
+          ],
+          [
+            "extract",
+            400
+          ]
+        ],
+        "driver": "transfer-gb",
+        "driver_complete": true
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s4"
+        ],
+        "method": "central",
+        "policy_ref": "synthetic-transfer-v1",
+        "evidence_ref": "support-policy-demo",
+        "target": "central"
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s5"
+        ],
+        "method": "unresolved",
+        "policy_ref": "synthetic-transfer-v1",
+        "evidence_ref": "ticket-demo",
+        "target": "unresolved"
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s6"
+        ],
+        "method": "shared",
+        "policy_ref": "synthetic-transfer-v1",
+        "evidence_ref": "credit-link-demo",
+        "weights": [
+          [
+            "search",
+            600
+          ],
+          [
+            "extract",
+            400
+          ]
+        ],
+        "driver": "transfer-gb",
+        "driver_complete": true
+      }
+    ],
+    "equal": [
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s1"
+        ],
+        "method": "direct",
+        "policy_ref": "synthetic-equal-v1",
+        "evidence_ref": "directory-demo",
+        "target": "search"
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s2"
+        ],
+        "method": "direct",
+        "policy_ref": "synthetic-equal-v1",
+        "evidence_ref": "directory-demo",
+        "target": "extract"
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s3"
+        ],
+        "method": "shared",
+        "policy_ref": "synthetic-equal-v1",
+        "evidence_ref": "transfer-demo",
+        "weights": [
+          [
+            "search",
+            1
+          ],
+          [
+            "extract",
+            1
+          ]
+        ],
+        "driver": "approved-equal",
+        "driver_complete": true
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s4"
+        ],
+        "method": "central",
+        "policy_ref": "synthetic-equal-v1",
+        "evidence_ref": "support-policy-demo",
+        "target": "central"
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s5"
+        ],
+        "method": "unresolved",
+        "policy_ref": "synthetic-equal-v1",
+        "evidence_ref": "ticket-demo",
+        "target": "unresolved"
+      },
+      {
+        "origin": [
+          "meridian-month",
+          "USD",
+          "s6"
+        ],
+        "method": "shared",
+        "policy_ref": "synthetic-equal-v1",
+        "evidence_ref": "credit-link-demo",
+        "weights": [
+          [
+            "search",
+            1
+          ],
+          [
+            "extract",
+            1
+          ]
+        ],
+        "driver": "approved-equal",
+        "driver_complete": true
+      }
+    ]
+  }
+}

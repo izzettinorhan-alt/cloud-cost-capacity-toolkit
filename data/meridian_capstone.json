@@ -1,0 +1,27 @@
+{
+  "case_id": "meridian-trial-1",
+  "currency": "USD",
+  "history_recurring_minor": [340, 350, 360],
+  "demand": [70, 70, 240, 240, 240, 240, 70, 70, 70, 70],
+  "overhead_minor": 60,
+  "transition_minor": 20,
+  "owner_weights": {"search": 3, "extract": 1},
+  "expected_control_minor": 360,
+  "cost_readings": [
+    {"key":"search","revision":1,"observed_at":2,"value":270,"complete":true},
+    {"key":"extract","revision":1,"observed_at":2,"value":80,"complete":false},
+    {"key":"extract","revision":2,"observed_at":4,"value":90,"complete":true}
+  ],
+  "outcome_readings": [
+    {"key":"search","revision":1,"observed_at":2,"value":1035,"complete":true},
+    {"key":"extract","revision":1,"observed_at":3,"value":345,"complete":true}
+  ],
+  "old_fixed_minor": 420,
+  "prior_units": 1000,
+  "old_rate_minor": 0,
+  "observed_quality_ok": true,
+  "scope_ok": true,
+  "policy": {"version":"trial-p1","max_minor":370,"owners":["platform"],"approvers":["finance"]},
+  "grant": {"key":"trial-e1","change_key":"meridian-trial-1","scope":"trial","policy_version":"trial-p1","approver":"finance","start":1,"end":4,"ceiling_minor":400},
+  "decision_time": 2
+}

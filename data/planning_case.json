@@ -1,0 +1,21 @@
+{
+  "period": "synthetic-day-9",
+  "currency": "USD",
+  "basis": "selected analytical cost",
+  "issued_forecasts": ["42","45","48","50"],
+  "observed_history": ["44","43","50","54"],
+  "group_forecast": {"compute":"20","transfer":"10","storage":"10","logging":"0","platform":"10"},
+  "actual_revisions": [
+    {"revision":1,"ready":false,"groups":{"compute":"32","transfer":"5","storage":"8","logging":"0","platform":"7"},"control":"52"},
+    {"revision":2,"ready":true,"groups":{"compute":"32","transfer":"7","storage":"8","logging":"9","platform":"10"},"control":"66"},
+    {"revision":3,"ready":true,"groups":{"compute":"30","transfer":"7","storage":"8","logging":"9","platform":"10"},"control":"64"}
+  ],
+  "daily_plan":["40","40","40","40","40","40","40","40","40","40"],
+  "prior_confirmed_actual":"320",
+  "remaining_forecast":"55",
+  "events":[
+    {"group":"compute","description":"Synthetic import launch; compare attempts and metered resource consumption."},
+    {"group":"logging","description":"Synthetic debug configuration change; inspect ingestion and retention meters."}
+  ],
+  "thresholds":{"absolute":"5","relative":"0.20"}
+}
