@@ -1,0 +1,6 @@
+record_id,invoice_id,currency,owner,billed_cost
+A1,MER-001,USD,ingest,420.00
+A2,MER-001,USD,search,260.00
+A3,MER-001,USD,shared,300.00
+A4,MER-001,USD,ingest,-30.00
+A5,MER-001,USD,,50.00
