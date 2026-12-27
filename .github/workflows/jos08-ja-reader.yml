@@ -1,0 +1,41 @@
+name: JOS08-JA reader ZIP verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/jos08-ja-reader.yml']
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify public release asset
+        run: |
+          curl --fail --location --retry 2 --output reader.zip https://github.com/izzettinorhan-alt/cloud-cost-capacity-toolkit/releases/download/jos08-ja-v0.11.0-reader/JOS08_JA_TOOLKIT_v0.11.0_READER.zip
+          echo 'af4c37cca277fa7f03a0b7edc1c48df7db99ac0fc7e72e151d99d5bb5a6906f7  reader.zip' | sha256sum -c -
+          unzip -q reader.zip -d reader
+          cd reader
+          sha256sum -c SHA256SUMS.txt
+      - name: Run 668 unit tests
+        working-directory: reader
+        run: |
+          python -m unittest discover -s tests -v
+      - name: Run six experiment verifiers and twenty examples
+        working-directory: reader
+        run: |
+          shopt -s nullglob
+          verifiers=(verify_*_experiments.py)
+          examples=(*_ja.py lab_ch*.py)
+          test "${#verifiers[@]}" -eq 6
+          test "${#examples[@]}" -eq 20
+          for script in "${verifiers[@]}" "${examples[@]}"; do
+            echo "=== $script"
+            python "$script"
+          done
